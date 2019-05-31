@@ -58,7 +58,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.6.0
-Release: 4%{?dist}
+Release: 4%{?dist}.0.1
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -67,6 +67,7 @@ Patch1: use-specified-python-interpreter.patch
 Patch2: build-scripts-py3-compatible.patch
 Patch3: duplicate-python-LogoutTestCase.patch
 Patch4: versioned-python-configure.patch
+Patch9999: skip-test13.patch 
 
 BuildRequires: libtool autoconf automake
 
@@ -184,7 +185,7 @@ library.
 Summary: Liberty Alliance Single Sign On (lasso) Python bindings
 Group: Development/Libraries
 BuildRequires: python3-devel
-Requires: python3
+%{?__python3:Requires: %{__python3}}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description -n python3-%{name}
@@ -199,6 +200,7 @@ library.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch9999 -p1
 
 # Remove any python script shebang lines (unless they refer to python3)
 sed -i -E -e '/^#![[:blank:]]*(\/usr\/bin\/env[[:blank:]]+python[^3]?\>)|(\/usr\/bin\/python[^3]?\>)/d' \
@@ -316,6 +318,10 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Fri May 31 2019 Johnny Hughes <johnny@centos.org>
+- Skip Test 13
+- Modify python3 BuildRequire
+
 * Tue Jul 17 2018  <jdennis@redhat.com> - 2.6.0-4
 - more fixes for py2/py3 build dependencies
 
