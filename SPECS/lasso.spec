@@ -15,7 +15,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.5.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -33,6 +33,8 @@ Url: http://lasso.entrouvert.org/
 
 patch1: cflags.patch
 patch2: validate_idp_list_test.patch
+patch3: 0003-Choose-the-Reference-transform-based-on-the-chosen-S.patch
+patch4: 0004-Fix-ECP-signature-not-found-error-when-only-assertio.patch
 
 %description
 Lasso is a library that implements the Liberty Alliance Single Sign On
@@ -110,6 +112,8 @@ library.
 %setup -q -n %{name}-%{version}
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 autoreconf -vif
@@ -218,6 +222,11 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Sun Feb 10 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-3
+- Resolves: #1634267 - ECP signature check fails with
+                       LASSO_DS_ERROR_SIGNATURE_NOT_FOUND when assertion signed
+                       instead of response
+
 * Fri Jun 17 2016 John Dennis <jdennis@redhat.com> - 2.5.1-2
 - Rebase to upstream 2.5.1
   Resolves: #1310860
