@@ -58,7 +58,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.6.0
-Release: 4%{?dist}.0.1
+Release: 7%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -67,7 +67,8 @@ Patch1: use-specified-python-interpreter.patch
 Patch2: build-scripts-py3-compatible.patch
 Patch3: duplicate-python-LogoutTestCase.patch
 Patch4: versioned-python-configure.patch
-Patch9999: skip-test13.patch 
+Patch5: 0005-tests-use-self-generated-certificate-to-sign-federat.patch
+Patch6: 0006-Fix-ECP-signature-not-found-error-when-only-assertio.patch
 
 BuildRequires: libtool autoconf automake
 
@@ -200,7 +201,8 @@ library.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
-%patch9999 -p1
+%patch5 -p1
+%patch6 -p1
 
 # Remove any python script shebang lines (unless they refer to python3)
 sed -i -E -e '/^#![[:blank:]]*(\/usr\/bin\/env[[:blank:]]+python[^3]?\>)|(\/usr\/bin\/python[^3]?\>)/d' \
@@ -318,9 +320,17 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
-* Fri May 31 2019 Johnny Hughes <johnny@centos.org>
-- Skip Test 13
-- Modify python3 BuildRequire
+* Fri Jun 14 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-7
+- Resolves: rhbz#1634268 - ECP signature check fails with
+                           LASSO_DS_ERROR_SIGNATURE_NOT_FOUND when
+                           assertion signed instead of response
+
+* Thu Jun 13 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-6
+- Resolves: rhbz#1719020 - Expired certificate prevents tests from running
+
+* Tue Sep 25 2018 Tomas Orsava <torsava@redhat.com> - 2.6.0-5
+- Require the Python interpreter directly instead of using the package name
+- Resolves: rhbz#1633617
 
 * Tue Jul 17 2018  <jdennis@redhat.com> - 2.6.0-4
 - more fixes for py2/py3 build dependencies
