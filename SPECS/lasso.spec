@@ -58,7 +58,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.6.0
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -69,6 +69,7 @@ Patch3: duplicate-python-LogoutTestCase.patch
 Patch4: versioned-python-configure.patch
 Patch5: 0005-tests-use-self-generated-certificate-to-sign-federat.patch
 Patch6: 0006-Fix-ECP-signature-not-found-error-when-only-assertio.patch
+Patch7: 0007-PAOS-Do-not-populate-Destination-attribute.patch
 
 BuildRequires: libtool autoconf automake
 
@@ -203,6 +204,7 @@ library.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
 
 # Remove any python script shebang lines (unless they refer to python3)
 sed -i -E -e '/^#![[:blank:]]*(\/usr\/bin\/env[[:blank:]]+python[^3]?\>)|(\/usr\/bin\/python[^3]?\>)/d' \
@@ -320,6 +322,12 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Fri Oct 18 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-8
+- Resolves: rhbz#1730018 - lasso includes "Destination" attribute in SAML
+                           AuthnRequest populated with SP
+                           AssertionConsumerServiceURL when ECP workflow
+                           is used which leads to IdP-side errors
+
 * Fri Jun 14 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-7
 - Resolves: rhbz#1634268 - ECP signature check fails with
                            LASSO_DS_ERROR_SIGNATURE_NOT_FOUND when
