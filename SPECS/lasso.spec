@@ -15,7 +15,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.5.1
-Release: 3%{?dist}
+Release: 5%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -35,6 +35,8 @@ patch1: cflags.patch
 patch2: validate_idp_list_test.patch
 patch3: 0003-Choose-the-Reference-transform-based-on-the-chosen-S.patch
 patch4: 0004-Fix-ECP-signature-not-found-error-when-only-assertio.patch
+patch5: 0005-PAOS-Do-not-populate-Destination-attribute.patch
+patch6: 0006-tests-use-self-generated-certificate-to-sign-federat.patch
 
 %description
 Lasso is a library that implements the Liberty Alliance Single Sign On
@@ -114,6 +116,8 @@ library.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
+%patch6 -p1
 
 %build
 autoreconf -vif
@@ -222,6 +226,20 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Tue Aug  6 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-5
+- Resolves: #1719014 - Expired certificate prevents tests from running
+- Actually apply the patch file for the previous build
+- Related: #1730009 - lasso includes "Destination" attribute in SAML
+                       AuthnRequest populated with SP
+                       AssertionConsumerServiceURL when ECP workflow
+                       is used which leads to IdP-side errors
+
+* Tue Jul 23 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-4
+- Resolves: #1730009 - lasso includes "Destination" attribute in SAML
+                       AuthnRequest populated with SP
+                       AssertionConsumerServiceURL when ECP workflow
+                       is used which leads to IdP-side errors
+
 * Sun Feb 10 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-3
 - Resolves: #1634267 - ECP signature check fails with
                        LASSO_DS_ERROR_SIGNATURE_NOT_FOUND when assertion signed
