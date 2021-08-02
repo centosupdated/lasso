@@ -15,7 +15,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.5.1
-Release: 5%{?dist}
+Release: 8%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -37,6 +37,8 @@ patch3: 0003-Choose-the-Reference-transform-based-on-the-chosen-S.patch
 patch4: 0004-Fix-ECP-signature-not-found-error-when-only-assertio.patch
 patch5: 0005-PAOS-Do-not-populate-Destination-attribute.patch
 patch6: 0006-tests-use-self-generated-certificate-to-sign-federat.patch
+patch7: 0007-Fix-signature-checking-on-unsigned-response-with-mul.patch
+patch8: 0008-lasso_saml20_login_process_response_status_and_asser.patch
 
 %description
 Lasso is a library that implements the Liberty Alliance Single Sign On
@@ -118,6 +120,8 @@ library.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
+%patch8 -p1
 
 %build
 autoreconf -vif
@@ -226,6 +230,20 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Wed Jun  2 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-8
+- Fix Coverity warning introduced by the previous patch
+- Related: #1963855 - CVE-2021-28091 lasso: XML signature wrapping
+                      vulnerability when parsing SAML responses
+
+* Wed Jun  2 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-7
+- Fix Coverity warning introduced by the previous patch
+- Related: #1963855 - CVE-2021-28091 lasso: XML signature wrapping
+                      vulnerability when parsing SAML responses
+
+* Wed Jun  2 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-6
+- Resolves: #1963855 - CVE-2021-28091 lasso: XML signature wrapping
+                       vulnerability when parsing SAML responses
+
 * Tue Aug  6 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.5.1-5
 - Resolves: #1719014 - Expired certificate prevents tests from running
 - Actually apply the patch file for the previous build
