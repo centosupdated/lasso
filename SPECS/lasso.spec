@@ -58,7 +58,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.6.0
-Release: 8%{?dist}
+Release: 12%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -70,6 +70,8 @@ Patch4: versioned-python-configure.patch
 Patch5: 0005-tests-use-self-generated-certificate-to-sign-federat.patch
 Patch6: 0006-Fix-ECP-signature-not-found-error-when-only-assertio.patch
 Patch7: 0007-PAOS-Do-not-populate-Destination-attribute.patch
+Patch8: 0008-Fix-signature-checking-on-unsigned-response-with-mul.patch
+Patch9: 0009-lasso_saml20_login_process_response_status_and_asser.patch
 
 BuildRequires: libtool autoconf automake
 
@@ -205,6 +207,8 @@ library.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
+%patch8 -p1
+%patch9 -p1
 
 # Remove any python script shebang lines (unless they refer to python3)
 sed -i -E -e '/^#![[:blank:]]*(\/usr\/bin\/env[[:blank:]]+python[^3]?\>)|(\/usr\/bin\/python[^3]?\>)/d' \
@@ -322,6 +326,24 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Fri Jul 30 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-12
+- Fix a dead code issue in the signature wrapping patch
+- Resolves: rhbz#1951653 - CVE-2021-28091 lasso: XML signature wrapping
+                           vulnerability when parsing SAML responses [rhel-8]
+
+* Mon Jun 21 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-11
+- Bump release to force the package through OSCI as the previous
+  build reached CI just in time for an outage
+- Related: rhbz#1888195 - [RFE] release (built) python3-lasso pkg (comingfrom lasso)
+
+* Fri Jun  4 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-10
+- Resolves: rhbz#1951653 - CVE-2021-28091 lasso: XML signature wrapping
+                           vulnerability when parsing SAML responses [rhel-8]
+
+* Thu May  6 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-9
+- Resolves: rhbz#1888195 - [RFE] release (built) python3-lasso pkg (coming
+                           from lasso)
+
 * Fri Oct 18 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-8
 - Resolves: rhbz#1730018 - lasso includes "Destination" attribute in SAML
                            AuthnRequest populated with SP
