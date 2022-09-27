@@ -58,7 +58,7 @@
 Summary: Liberty Alliance Single Sign On
 Name: lasso
 Version: 2.6.0
-Release: 12%{?dist}
+Release: 13%{?dist}
 License: GPLv2+
 Group: System Environment/Libraries
 Source: http://dev.entrouvert.org/lasso/lasso-%{version}.tar.gz
@@ -326,6 +326,10 @@ rm -fr %{buildroot}%{_defaultdocdir}/%{name}
 %endif
 
 %changelog
+* Wed May 4 2022 Tomas Halman <thalman@redhat.com> - 2.6.0-13
+- Publishing the python3-lasso binding
+- Resolves: rhbz#1888195 - Release python lasso package
+
 * Fri Jul 30 2021 Jakub Hrozek <jhrozek@redhat.com> - 2.6.0-12
 - Fix a dead code issue in the signature wrapping patch
 - Resolves: rhbz#1951653 - CVE-2021-28091 lasso: XML signature wrapping
